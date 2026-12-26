@@ -1,0 +1,7 @@
+# Tests read better with == and the xunit string overloads, and they run without a
+# SynchronizationContext, so a blocking file read cannot deadlock.
+[*.cs]
+dotnet_diagnostic.AsyncFixer02.severity = none
+dotnet_diagnostic.CA1307.severity = none
+dotnet_diagnostic.MA0002.severity = none
+dotnet_diagnostic.MA0006.severity = none

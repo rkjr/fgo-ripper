@@ -1,0 +1,12 @@
+<Solution>
+
+  <Folder Name="/src/">
+    <Project Path="src/FgoRipper.Core/FgoRipper.Core.csproj" />
+    <Project Path="src/FgoRipper.Cli/FgoRipper.Cli.csproj" />
+  </Folder>
+
+  <Folder Name="/tests/">
+    <Project Path="tests/FgoRipper.Core.Tests/FgoRipper.Core.Tests.csproj" />
+  </Folder>
+
+</Solution>

@@ -1,0 +1,9 @@
+# The CLI is an application, not a reusable library: its exception type is not part
+# of any public contract, its boundary catch-all must stay broad, and there is no
+# SynchronizationContext to capture.
+[*.cs]
+dotnet_diagnostic.CA1031.severity = none
+dotnet_diagnostic.CA1032.severity = none
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.MA0004.severity = none
+dotnet_diagnostic.S3871.severity = none

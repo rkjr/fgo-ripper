@@ -1,0 +1,75 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{cs,csx}]
+indent_size = 4
+tab_width = 4
+
+[*.{csproj,props,targets,slnx,xml,json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:warning
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_prefer_braces = true:suggestion
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+dotnet_style_readonly_field = true:warning
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Collection expressions are already the house style. The remaining conversions the
+# analyzer suggests (a dictionary built with an explicit comparer, a single-member
+# initializer among many Add calls) read worse than what is there.
+dotnet_style_prefer_collection_expression = false:silent
+# Dead-code guards. With TreatWarningsAsErrors these are build failures, not suggestions.
+dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0052.severity = warning
+dotnet_diagnostic.IDE0060.severity = warning
+
+# --- Analyzer policy ---------------------------------------------------------
+# AnalysisMode=All runs the Meziantou, Roslynator, Sonar, and VS Threading rules
+# in every project with warnings as errors. Each disabled rule below names the
+# project choice it conflicts with.
+
+# Small, tightly related types share a file on purpose: the CLI host and its
+# helpers, the exception family, the options record. One type per file would
+# scatter a dozen fifteen-line types across the tree.
+dotnet_diagnostic.MA0048.severity = none
+
+# Manifest and gamedata hosts are fixed protocol constants.
+dotnet_diagnostic.S1075.severity = none
+
+# FGO derives bundle names with SHA-1 and media names with MD5; the CDN expects those digests.
+dotnet_diagnostic.S4790.severity = none
+
+# Region and folder names are lowercase on the wire. Uppercasing the normalized
+# value would change what gets requested. The implicit-ToString rules go with it:
+# the CLI runs with InvariantGlobalization, and the library formats the numbers
+# that reach disk through CultureInfo.InvariantCulture explicitly.
+dotnet_diagnostic.MA0075.severity = none
+dotnet_diagnostic.MA0076.severity = none
+dotnet_diagnostic.CA1308.severity = none
+
+# Collection expressions are the house style for option aliases.
+dotnet_diagnostic.S3878.severity = none
+
+# Console writes are synchronous; progress lines do not need async equivalents.
+dotnet_diagnostic.CA1849.severity = none
+dotnet_diagnostic.S6966.severity = none
+dotnet_diagnostic.VSTHRD103.severity = none
+
+# Meziantou's defaults (60 lines, 40 statements) flag methods that are long but
+# linear. Raise the bound for the extractor's linear pass while keeping a growth check.
+ma0051.maximum_lines_per_method = 200
+ma0051.maximum_statements_per_method = 100

@@ -1,0 +1,51 @@
+## Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+## Test / coverage
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.trx
+*.cobertura.xml
+!coverage.settings.xml
+
+## Mutation testing
+StrykerOutput/
+*.mutation-report.html
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+## Tooling
+.dotnet/
+.config/dotnet-tools.json.bak
+
+## Scratch output from the ripper itself
+out/
+bundles/
+
+## OS
+.DS_Store
+Thumbs.db

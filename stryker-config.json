@@ -1,0 +1,15 @@
+{
+  "stryker-config": {
+    "solution": "FgoRipper.slnx",
+    "project": "src/FgoRipper.Core/FgoRipper.Core.csproj",
+    "test-runner": "mtp",
+    "mutation-level": "Standard",
+    "coverage-analysis": "off",
+    "reporters": ["ClearText", "Html"],
+    "thresholds": {
+      "high": 80,
+      "low": 60,
+      "break": 0
+    }
+  }
+}
